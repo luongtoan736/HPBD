@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chúc mừng sinh nhật vợ iu!!!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000;
+      --red: #ff2b2b;
+      --red-deep: #d91313;
+      --pink: #ff6b9e;
+      --glow: 0 0 10px var(--red), 0 0 20px var(--red), 0 0 35px var(--red-deep), 0 0 55px var(--red-deep);
+      --heart-glow: 0 0 8px var(--pink), 0 0 18px var(--pink);
+    }
+    * { box-sizing: border-box }
+    html, body {
+      height: 100%; margin: 0; padding: 0; overflow: hidden; background: var(--bg);
+    }
+    .stage {
+      position: relative; width: 100%; height: 100vh; overflow: hidden;
+      background: radial-gradient(ellipse at 20% 10%, #111 0%, #000 60%);
+    }
+
+    .stars, .stars::before, .stars::after {
+      content: ""; position: absolute; inset: -50% -50% -50% -50%;
+      background:
+        radial-gradient(2px 2px at 20% 30%, #fff, transparent 60%),
+        radial-gradient(1.5px 1.5px at 70% 40%, #fff, transparent 60%),
+        radial-gradient(1.8px 1.8px at 40% 80%, #fff, transparent 60%),
+        radial-gradient(1.3px 1.3px at 10% 60%, #fff, transparent 60%),
+        radial-gradient(1.6px 1.6px at 85% 20%, #fff, transparent 60%),
+        radial-gradient(1.4px 1.4px at 55% 10%, #fff, transparent 60%),
+        radial-gradient(1.2px 1.2px at 90% 75%, #fff, transparent 60%);
+      opacity: .35; animation: twinkle 4s infinite ease-in-out alternate;
+      filter: blur(.2px);
+      z-index: 0;
+    }
+    .stars::before { opacity: .25; animation-duration: 5.5s }
+    .stars::after  { opacity: .20; animation-duration: 7s }
+
+    @keyframes twinkle {
+      from { opacity: .15; transform: translateY(-2px) }
+      to   { opacity: .45; transform: translateY(2px) }
+    }
+
+    .center-title {
+      display: none; /* Ẩn chữ giữa màn hình */
+      position: absolute; inset: auto 0 55% 0; text-align: center; pointer-events: none;
+      font-family: 'Great Vibes', cursive;
+      color: var(--red);
+      text-shadow: var(--glow);
+      font-size: clamp(36px, 6vw, 86px);
+      letter-spacing: .5px;
+      animation: pulse 3.5s ease-in-out infinite;
+      z-index: 3;
+    }
+    @keyframes pulse {
+      0%,100% { filter: drop-shadow(0 0 6px var(--red)) drop-shadow(0 0 18px var(--red-deep)); opacity: .95 }
+      50%     { filter: drop-shadow(0 0 16px var(--red)) drop-shadow(0 0 36px var(--red-deep)); opacity: 1 }
+    }
+
+    .drop {
+      position: absolute; top: -8vh; color: var(--red); pointer-events: none; white-space: nowrap;
+      font-family: 'Quicksand', sans-serif; font-weight: 600;
+      text-shadow: var(--glow);
+      will-change: transform, opacity;
+      animation: fall var(--dur) linear forwards, sway var(--swayDur) ease-in-out infinite;
+      opacity: .95;
+      z-index: 2;
+    }
+
+    .heart {
+      position: absolute; top: -8vh; color: #ff4d7e; pointer-events: none;
+      text-shadow: var(--heart-glow);
+      filter: drop-shadow(0 0 8px #ff4d7e);
+      will-change: transform, opacity;
+      animation: fall var(--dur) linear forwards, sway var(--swayDur) ease-in-out infinite;
+      opacity: .95;
+      z-index: 2;
+    }
+
+    @keyframes fall {
+      0%   { transform: translate3d(var(--x,0), -12vh, 0) rotate(var(--rot)); opacity: 0 }
+      10%  { opacity: 1 }
+      100% { transform: translate3d(var(--x,0), 110vh, 0) rotate(calc(var(--rot) * -1)); opacity: 0 }
+    }
+
+    @keyframes sway {
+      0%   { margin-left: -8px }
+      50%  { margin-left: 8px }
+      100% { margin-left: -8px }
+    }
+
+    .z1 { opacity: .75; filter: blur(.2px) }
+    .z2 { opacity: .9 }
+    .z3 { opacity: 1 }
+
+    audio { display: none }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="stars"></div>
+    <div class="center-title">Chúc mừng sinh nhật vợ iu!!!</div>
+  </div>
+
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const messages = [
+        "Gửi vợ iu",
+        "Chúc mừng sinh nhật vợ iu của ck!",
+        "Chúc vợ 1 đời an yên hạnh phúc bên ck ná.",
+        "Cảm ơn vợ đã đến và ở bên ck.",
+        "Iu vợ nhiều.",
+        "1 chặng đường khó khăn hãy cố gắng cùng nhau vượt qua.",
+        "Yêu 2 mẹ con."
+      ];
+
+      const stage = document.getElementById('stage');
+      const TEXT_INTERVAL = 650;
+      const HEART_INTERVAL = 500;
+      const MIN_DUR = 7;
+      const MAX_DUR = 11;
+      const MAX_FONT = 56;
+      const MIN_FONT = 18;
+      const HEART_MIN = 20;
+      const HEART_MAX = 42;
+
+      function rand(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      function createFaller({ type = 'text' } = {}) {
+        const el = document.createElement('div');
+        const vw = window.innerWidth;
+        const left = Math.random() * vw;
+        const depthClass = Math.random() < 0.33 ? 'z1' : (Math.random() < 0.66 ? 'z2' : 'z3');
+        const dur = rand(MIN_DUR, MAX_DUR);
+        const swayDur = rand(2.4, 4.2);
+        const rot = `${rand(-8, 8)}deg`;
+        const driftX = `${rand(-20, 20)}px`;
+
+        el.style.setProperty('--dur', `${dur}s`);
+        el.style.setProperty('--swayDur', `${swayDur}s`);
+        el.style.setProperty('--rot', rot);
+        el.style.setProperty('--x', driftX);
+        el.style.left = `${left}px`;
+
+        if (type === 'text') {
+          el.className = `drop ${depthClass}`;
+          el.textContent = messages[Math.floor(Math.random() * messages.length)];
+          el.style.fontSize = `${rand(MIN_FONT, MAX_FONT)}px`;
+        } else {
+          el.className = `heart ${depthClass}`;
+          el.textContent = Math.random() < 0.85 ? '❤️' : '💖';
+          el.style.fontSize = `${rand(HEART_MIN, HEART_MAX)}px`;
+        }
+
+        el.style.opacity = rand(0.75, 1).toFixed(2);
+        stage.appendChild(el);
+        setTimeout(() => el.remove(), (dur + 0.2) * 1000);
+      }
+
+      setInterval(() => createFaller({ type: 'text' }), TEXT_INTERVAL);
+      setInterval(() => createFaller({ type: 'heart' }), HEART_INTERVAL);
+    });
+  </script>
+</body>
+</html>
